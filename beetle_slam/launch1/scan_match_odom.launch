@@ -1,0 +1,13 @@
+<launch>
+  #### start the laser scan_matcher ##############################
+
+  <node pkg="laser_scan_matcher" type="laser_scan_matcher_node" 
+    name="laser_scan_matcher_node" output="screen">
+    <param name="fixed_frame" value = "odom"/>
+    <param name="base_frame" value = "base_link"/>
+    <param name="max_iterations" value="10"/>
+    <param name="publish_tf" value="true"/>
+
+  </node>
+
+</launch>

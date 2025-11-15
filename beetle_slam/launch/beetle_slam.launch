@@ -1,0 +1,20 @@
+<launch>
+  <!-- lidar driver -->
+  <!-- <include file="$(find unitree_lidar_ros)/launch/run_without_rviz.launch" /> -->
+  <include file="$(find rplidar_ros)/launch/rplidar_s1.launch" />
+  <!-- cloud_to_scan -->
+  <!-- <include file="$(find beetle_slam)/launch/cloud_to_scan.launch" /> -->
+
+  <!-- Arguments -->
+  <arg name="slam_methods" default="gmapping" doc="slam type [gmapping, cartographer, hector, karto, frontier_exploration]"/>
+  <arg name="open_rviz" default="true"/>
+
+  <!-- SLAM: Gmapping, Hector, Karto, Frontier_exploration, RTAB-Map -->
+  <include file="$(find beetle_slam)/launch/beetle_$(arg slam_methods).launch"></include>
+
+  <!-- rviz -->
+  <!-- <group if="$(arg open_rviz)"> 
+    <node pkg="rviz" type="rviz" name="rviz" required="true"
+          args="-d $(find beetle_slam)/rviz/beetle_$(arg slam_methods).rviz"/>
+  </group> -->
+</launch>
